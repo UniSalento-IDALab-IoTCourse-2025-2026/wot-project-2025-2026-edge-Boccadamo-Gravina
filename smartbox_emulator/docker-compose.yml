@@ -30,7 +30,7 @@ services:
       - .env
     environment:
       - DEVICE_ID=sim-smartbox-002
-      - DEBUG_DELTA_MEAN=-3
+      - DEBUG_DELTA_MEAN=-10
     networks:
       - iot-network
     restart: on-failure
@@ -46,6 +46,18 @@ services:
     networks:
       - iot-network
     restart: on-failure
+
+  smartbox-emulator-4:
+      build: .
+      container_name: smartbox_emulator_4
+      env_file:
+        - .env
+      environment:
+        - DEVICE_ID=sim-smartbox-004
+        - DEBUG_DELTA_MEAN=-50
+      networks:
+        - iot-network
+      restart: on-failure
 
 networks:
   iot-network:
